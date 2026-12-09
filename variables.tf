@@ -106,6 +106,10 @@ Optional:
         - automated_snapshot_start_hour (required)
     - software_update_options (block):
         - auto_software_update_enabled (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
     - vpc_options (block):
         - security_group_ids (optional)
         - subnet_ids (optional)
@@ -242,6 +246,11 @@ EOT
     }))
     software_update_options = optional(object({
       auto_software_update_enabled = optional(bool)
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
     vpc_options = optional(object({
       security_group_ids = optional(set(string))
